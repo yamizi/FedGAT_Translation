@@ -64,6 +64,7 @@ def build_everything(args: arg_util.Args):
     ld_train_dict = {}
     ld_val_dict = {}
     iters_train_dict = {}
+    num_classes = 1
 
     # Build data loaders for each client
     if not args.local_debug:
@@ -142,7 +143,7 @@ def build_everything(args: arg_util.Args):
     
     # Build VAE and GAT models
     vae_local, gat_wo_ddp = create_vqvae_and_gat(
-        V=4096, Cvae=32, ch=160, share_quant_resi=4,       
+        V=4096, Cvae=32, ch=160, in_channels=args.in_channels, share_quant_resi=4,
         device=dist.get_device(), patch_nums=args.patch_nums,
         num_classes=num_classes, depth=args.depth, shared_aln=args.saln, attn_l2_norm=args.anorm,
         flash_if_available=args.fuse, fused_if_available=args.fuse,
@@ -167,8 +168,10 @@ def build_everything(args: arg_util.Args):
     # Compile models
     vae_local = args.compile_model(vae_local, args.vfast)
     gat_wo_ddp = args.compile_model(gat_wo_ddp, args.tfast)
-    gat = DDP(gat_wo_ddp, device_ids=[dist.get_local_rank()], find_unused_parameters=False, broadcast_buffers=False)
-    
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        gat = DDP(gat_wo_ddp, device_ids=[dist.get_local_rank()], find_unused_parameters=False, broadcast_buffers=False)
+    else:
+        gat = gat_wo_ddp
     # Print model info
     print(f'[INIT] GAT model = {gat_wo_ddp}\n\n')
     count_p = lambda m: f'{sum(p.numel() for p in m.parameters())/1e6:.2f}'

@@ -132,6 +132,15 @@ class FederatedClient:
         
         for it, (inp, label) in me.log_every(start_it, iters_train, ld_or_itrt, 30 if iters_train > 8000 else 5, header):
 
+
+            if args.case=="pet":
+                if inp.size(2)!=inp.size(3):
+                    inp = inp.swapaxes(1, 2)
+                label_expanded = label.unsqueeze(1).repeat(1, inp.size(1))
+                new_batch_size = inp.size(0) * inp.size(1)
+                inp = inp.reshape((new_batch_size,*inp.shape[2:]))
+                inp = inp.unsqueeze(1).repeat(1,3,1,1)
+                label = label_expanded.reshape(new_batch_size)
             g_it = ep * iters_train + it
             if it < start_it: continue
             if is_first_ep and it == start_it: warnings.resetwarnings()
@@ -195,6 +204,9 @@ class FederatedClient:
         # tb_lg.log_image('Example Image', example_image_np, step=ep)
         # print('min:',example_image.min)
         # print('max:',example_image.max)
-        me.synchronize_between_processes()
+        try:
+            me.synchronize_between_processes()
+        except Exception as e:
+            pass
         return {k: meter.global_avg for k, meter in me.meters.items()}, me.iter_time.time_preds(max_it - (g_it + 1) + (args.ep - ep) * 15)  # +15: other cost
 

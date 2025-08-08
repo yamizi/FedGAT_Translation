@@ -31,3 +31,4 @@ dependencies:
       - seaborn
       - einops
       - tqdm
+      - typed-argument-parser

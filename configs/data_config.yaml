@@ -15,3 +15,6 @@ data:
         path: '/data/fastmri/'
       - name: 'MIDAS'
         path: '/data/MIDAS/'
+    pet:
+      - name: 'ACRIN'
+        path: '../dataset/multimodal/ACRIN'
