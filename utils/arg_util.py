@@ -32,7 +32,8 @@ class Args(Tap):
     comm_round: int = 1  # Communication round
     # VAE settings
     vfast: int = 0  # torch.compile VAE; =0: not compile; 1: compile with 'reduce-overhead'; 2: compile with 'max-autotune'
-    
+    in_channels: int = 3
+
     # GAT settings
     tfast: int = 0  # torch.compile GAT
     depth: int = 16  # GAT depth

@@ -15,6 +15,7 @@ def create_vqvae_and_gat(
     Cvae=32,
     ch=160,
     share_quant_resi=4,
+    in_channels=3,
     # GAT args
     num_classes=1000,
     depth=16,
@@ -41,7 +42,8 @@ def create_vqvae_and_gat(
                       ch=ch,
                       test_mode=True,
                       share_quant_resi=share_quant_resi,
-                      v_patch_nums=patch_nums).to(device)
+                      v_patch_nums=patch_nums,
+                      in_channels=in_channels).to(device)
     gat_wo_ddp = GAT(
         vae_local=vae_local,
         num_classes=num_classes,
