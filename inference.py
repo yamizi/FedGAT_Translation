@@ -90,10 +90,10 @@ def main():
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     cfg_scale = 1.5  # Classifier-free guidance
 
-    base_dir = '/auto/k2/ansarian/Desktop/FL/VAR2/VAR/VAR_ablations/gatedmlp/models'
-    vae_ckpt_path = '/auto/k2/ansarian/Desktop/FL/VAR2/VAR/vae_ch160v4096z32.pth'
+    base_dir = './fedGAT_output'
+    vae_ckpt_path = './vae_ch160v4096z32.pth'
 
-    gat_ckpt_path = '/auto/k2/ansarian/Desktop/FL/VAR2/VAR/VAR_ablations/gatedmlp/fedGAT_output/ar-ckpt-avg-{ep}.pth'
+    gat_ckpt_path = osp.join(base_dir, f'ar-ckpt-avg-{ep}.pth')
     output_dir = osp.join(base_dir, ep)
 
     ##################################
