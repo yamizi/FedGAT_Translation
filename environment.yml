@@ -32,3 +32,4 @@ dependencies:
       - einops
       - tqdm
       - typed-argument-parser
+      - napari[all]

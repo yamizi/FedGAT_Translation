@@ -18,3 +18,5 @@ data:
     pet:
       - name: 'ACRIN'
         path: '../dataset/multimodal/ACRIN'
+      - name: 'MICE'
+        path: '../dataset/multimodal/MICE'
