@@ -84,9 +84,9 @@ def main():
     ##################################
     ep = 'ep500'  # Epoch identifier
     model_depth = 16
-    num_images_per_class = 840
+    num_images_per_class = 20
     batch_size = 1
-    total_classes = 3
+    total_classes = 1
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     cfg_scale = 1.5  # Classifier-free guidance
 
