@@ -136,11 +136,12 @@ class FederatedClient:
             if args.case=="pet":
                 if inp.size(2)!=inp.size(3):
                     inp = inp.swapaxes(1, 2)
-                label_expanded = label.unsqueeze(1).repeat(1, inp.size(1))
-                new_batch_size = inp.size(0) * inp.size(1)
-                inp = inp.reshape((new_batch_size,*inp.shape[2:]))
-                inp = inp.unsqueeze(1).repeat(1,3,1,1)
-                label = label_expanded.reshape(new_batch_size)
+                if inp.size(1)!=3:
+                    label_expanded = label.unsqueeze(1).repeat(1, inp.size(1))
+                    new_batch_size = inp.size(0) * inp.size(1)
+                    inp = inp.reshape((new_batch_size,*inp.shape[2:]))
+                    inp = inp.unsqueeze(1).repeat(1,3,1,1)
+                    label = label_expanded.reshape(new_batch_size)
             g_it = ep * iters_train + it
             if it < start_it: continue
             if is_first_ep and it == start_it: warnings.resetwarnings()

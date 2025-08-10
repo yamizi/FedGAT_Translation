@@ -24,10 +24,11 @@ def pil_loader(path):
         if "ACRIN" in path:
             # require removing top and bottom 12 slices
             cut_slices = 12
-            max_random_slices = 2
+            max_random_slices = 1
             volume = np.swapaxes(volume[:,cut_slices:-cut_slices,:],0,1)
             rand_start = np.random.randint(0,volume.shape[0]-max_random_slices)
             volume = volume[rand_start:rand_start+max_random_slices,:,:]
+            volume = (volume - np.min(volume)) / (np.max(volume) - np.min(volume))
         return volume
     with open(path, 'rb') as f:
         img = Image.open(f)
